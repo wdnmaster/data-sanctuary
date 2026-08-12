@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -313,3 +314,320 @@
     </script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5 Assignment: Data Sanctuary (Cyberpunk Edition)</title>
+    <style>
+        :root {
+            --bg-color: #050613;
+            --card-bg: rgba(11, 15, 28, 0.72);
+            --card-glow: rgba(0, 243, 255, 0.18);
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff3ecf;
+            --neon-green: #57ff9d;
+            --text-main: #d8e7ff;
+            --text-muted: #8ea4c3;
+            --panel-bg: rgba(8, 12, 25, 0.75);
+            --border-glow: rgba(0, 243, 255, 0.22);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(0, 243, 255, 0.12), transparent 20%),
+                        radial-gradient(circle at bottom right, rgba(255, 62, 207, 0.14), transparent 18%),
+                        linear-gradient(180deg, #050613 0%, #090d1b 45%, #0d1228 100%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 18%),
+                              radial-gradient(circle at 80% 15%, rgba(0, 255, 255, 0.05) 0%, transparent 12%),
+                              linear-gradient(90deg, rgba(255, 0, 85, 0.02), rgba(0, 243, 255, 0.02));
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(0deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 72px;
+            opacity: 0.28;
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 2.5rem 2.25rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38),
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+            width: min(100%, 720px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.18), transparent 25%, rgba(255, 62, 207, 0.12));
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.45),
+                        0 0 40px rgba(0, 243, 255, 0.18);
+        }
+
+        h2 {
+            position: relative;
+            margin-top: 0;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.05;
+            max-width: 12ch;
+            background: linear-gradient(135deg, #ffffff, var(--neon-blue) 70%, var(--neon-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 18px rgba(0, 243, 255, 0.28);
+            letter-spacing: 0.02em;
+            z-index: 1;
+        }
+
+        .tagline {
+            margin: 0.75rem 0 1.6rem;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            max-width: 38rem;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.75rem;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.95), rgba(83, 3, 255, 0.95));
+            color: #080b17;
+            border: none;
+            padding: 1rem 1.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.18);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 45px rgba(0, 243, 255, 0.26);
+            filter: saturate(1.1);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .data-panel {
+            position: relative;
+            background: var(--panel-bg);
+            padding: 1.3rem;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 255, 204, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+                        0 10px 40px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+        }
+
+        .data-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(0, 243, 255, 0.14), transparent 30%);
+            pointer-events: none;
+        }
+
+        .data-panel h3 {
+            margin-top: 0;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--neon-green);
+            border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+            padding-bottom: 0.55rem;
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffe0ff;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.82rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 1px solid rgba(255, 62, 207, 0.22);
+            margin: 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding: 0.8rem 0.95rem;
+            margin-bottom: 0.65rem;
+            background: rgba(0, 255, 102, 0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            color: #e7ffef;
+            font-size: 0.92rem;
+            font-weight: 600;
+            box-shadow: 0 10px 18px rgba(0, 255, 102, 0.07);
+            animation: slideIn 0.35s ease forwards;
+            opacity: 0;
+            transform: translateX(14px);
+        }
+
+        ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+        }
+
+        .data-panel ul li {
+            padding-left: 2.3rem;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>E-Commerce Inventory Sanctuary</h2>
+        <p class="tagline">Activate the cyber-cleanse to strip junk, surface premium stock, and display a refined inventory in neon‑lit style.</p>
+        
+        <button id="cleanBtn">⚡ Run Data Purge & Render</button>
+        
+        <div class="data-grid">
+            <div class="data-panel">
+                <h3>Raw Dirty Array</h3>
+                <pre id="rawDisplay"></pre>
+            </div>
+            
+            <div class="data-panel">
+                <h3>Sanitized Inventory</h3>
+                <ul id="cleanListDisplay"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dirtyInventory = [
+            "Wireless Mouse",
+            "",
+            "Mechanical Keyboard",
+            404, 
+            "Ultrawide Monitor",
+            "   ", 
+            undefined,
+            "USB-C Charging Cable",
+            "UNKNOWN_PRODUCT",
+            "Ergonomic Office Chair"
+        ];
+
+        document.getElementById("rawDisplay").textContent = JSON.stringify(dirtyInventory, null, 2);
+
+        function cleanData(inventory) {
+            return inventory.filter(item => {
+                return (
+                    typeof item === 'string' &&
+                    item.trim() !== "" &&
+                    item !== "UNKNOWN_PRODUCT"
+                );
+            });
+        }
+
+        const cleanBtn = document.getElementById("cleanBtn");
+        const cleanListDisplay = document.getElementById("cleanListDisplay");
+
+        cleanBtn.addEventListener("click", () => {
+            const cleanItems = cleanData(dirtyInventory);
+            cleanListDisplay.innerHTML = "";
+
+            cleanItems.forEach((product, index) => {
+                const li = document.createElement("li");
+                li.textContent = product;
+                // Stagger keyframe animation for a smooth reveal sequence
+                li.style.animationDelay = `${index * 0.08}s`;
+                cleanListDisplay.appendChild(li);
+            });
+        });
+    </script>
+</body>
+</html>
+>>>>>>> ef8ee94 (Initial commit: add data-cleaner page and wrangler config)
